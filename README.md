@@ -7,8 +7,11 @@
 > **Interface conceitual em Progressive Web App (PWA) para o sistema de segurança de piscinas Ripple.**
 
 > [!WARNING]
-> **Status do Projeto: Protótipo / Mock Visual**  
-> Este aplicativo é atualmente uma **prova de conceito de interface (PoC)** com dados e comportamentos simulados. **Ele ainda não possui conexão real (Bluetooth/Wi-Fi/Nuvem) com a boia física ou com o firmware.**
+> **Status do Projeto: Protótipo / Mock Visual (PoC)**  
+> Este repositório contém exclusivamente a **prova de conceito visual de interface (UX/UI)** com dados e comportamentos simulados. **Ele não possui conexão real (Bluetooth/Wi-Fi/Nuvem) com a boia física ou com o firmware.**
+>
+> - **Aplicativo Funcional (Android + API):** [`manoelnobrega/Ripple`](https://github.com/manoelnobrega/Ripple) — implementação funcional em .NET MAUI + ASP.NET Core que embarca esta interface (`HybridWebView`) com conexão BLE real, histórico em banco de dados e notificações push.
+> - **Firmware da Boia (ESP32-S3):** [`samuelocosta/ripple-firmware`](https://github.com/samuelocosta/ripple-firmware) — firmware embarcado na boia física com detecção inercial de quedas, BLE (NUS) e BLE OTA.
 
 ---
 
@@ -68,8 +71,11 @@ Acesse: `http://localhost:8000` (ou `http://IP_DA_SUA_MAQUINA:8000` pelo celular
 
 ---
 
-## Próximos Passos (Integração Real)
+## Ecossistema Ripple (Implementação Funcional)
 
-- [ ] Implementar comunicação direta com o [`ripple-firmware`](https://github.com/samuelocosta/ripple-firmware) via **Web Bluetooth API** ou broker MQTT.
-- [ ] Substituir telemetria estática por dados reais do sensor inercial e divisor de bateria.
-- [ ] Adicionar suporte a notificações push nativas em segundo plano.
+A evolução funcional deste protótipo já foi implementada no ecossistema oficial do projeto:
+
+- **[`manoelnobrega/Ripple`](https://github.com/manoelnobrega/Ripple) (Aplicativo Funcional + Backend):** utiliza esta interface web dentro de um `HybridWebView` em **.NET MAUI (Android)**, conectando-se diretamente à boia via **BLE (Nordic UART Service)**, persistindo eventos e responsáveis em uma API **ASP.NET Core + SQLite** e enviando alertas push via **Firebase Cloud Messaging (FCM)**.
+- **[`samuelocosta/ripple-firmware`](https://github.com/samuelocosta/ripple-firmware) (Firmware da Boia):** firmware para **ESP32-S3** (ESP-IDF + NimBLE) responsável pela detecção inercial de quedas, telemetria de bateria, alertas BLE em tempo real e atualizações BLE OTA.
+
+Este repositório ([`victor-torres05/ripple-app`](https://github.com/victor-torres05/ripple-app)) permanece como referência isolada do **mock visual / protótipo PWA** para demonstração rápida em navegador.
